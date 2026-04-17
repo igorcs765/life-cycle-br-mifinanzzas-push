@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Push Lifecycle Report — Coorte 05/04 — br.mifinanzzas.com</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --bg: #f7f6f3;
+  --surface: #ffffff;
+  --surface2: #f0efe9;
+  --border: rgba(0,0,0,0.08);
+  --border2: rgba(0,0,0,0.15);
+  --tx: #1a1916;
+  --tx2: #5a5850;
+  --tx3: #9a9890;
+  --green: #1a6b47;
+  --green-l: #e8f5ee;
+  --green-m: #2d9e68;
+  --blue: #1a3f7a;
+  --blue-l: #e8eef8;
+  --blue-m: #2d5dbf;
+  --amber: #7a4a00;
+  --amber-l: #fff3e0;
+  --amber-m: #c07800;
+  --red: #7a1a1a;
+  --red-l: #fdeaea;
+  --red-m: #c02020;
+  --fn: 'IBM Plex Sans', sans-serif;
+  --fm: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--tx); font-family: var(--fn); font-size: 14px; line-height: 1.6; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border2);
+  padding: 0;
+}
+.nav-inner {
+  max-width: 1280px; margin: 0 auto; padding: 0 40px;
+  display: flex; align-items: stretch; gap: 0;
+  height: 48px;
+}
+.nav-brand {
+  font-family: var(--fm); font-size: 11px; font-weight: 500;
+  color: var(--green); letter-spacing: .08em; text-transform: uppercase;
+  display: flex; align-items: center;
+  padding-right: 32px; border-right: 1px solid var(--border);
+  margin-right: 8px;
+}
+.nav-links { display: flex; align-items: stretch; gap: 0; }
+.nav-links a {
+  font-size: 12px; color: var(--tx3); text-decoration: none;
+  display: flex; align-items: center; padding: 0 16px;
+  border-bottom: 2px solid transparent;
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--tx); border-bottom-color: var(--green-m); }
+.nav-meta {
+  margin-left: auto; display: flex; align-items: center;
+  font-family: var(--fm); font-size: 10px; color: var(--tx3);
+}
+
+/* LAYOUT */
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+
+/* HEADER */
+header {
+  background: var(--tx);
+  color: #fff;
+  padding: 64px 0 56px;
+  margin-bottom: 0;
+}
+header .wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.h-left {}
+.h-tag {
+  font-family: var(--fm); font-size: 10px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--green-m);
+  margin-bottom: 16px;
+}
+h1 {
+  font-size: clamp(32px, 4vw, 52px); font-weight: 300;
+  line-height: 1.05; letter-spacing: -.02em;
+  color: #fff; margin-bottom: 8px;
+}
+h1 strong { font-weight: 600; color: #fff; }
+.h-sub { font-size: 14px; color: rgba(255,255,255,.5); font-weight: 300; }
+.h-meta {
+  display: flex; flex-direction: column; gap: 6px; text-align: right;
+  font-family: var(--fm); font-size: 11px; color: rgba(255,255,255,.4);
+}
+.h-meta span { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.h-meta b { color: rgba(255,255,255,.7); }
+
+/* KPI STRIP */
+.kpi-strip {
+  background: var(--tx);
+  border-top: 1px solid rgba(255,255,255,.08);
+  padding: 0;
+  margin-bottom: 48px;
+}
+.kpi-strip .wrap {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  border-left: 1px solid rgba(255,255,255,.08);
+}
+.kpi-cell {
+  padding: 24px 28px;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.kpi-l { font-size: 10px; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; font-family: var(--fm); }
+.kpi-v { font-size: 32px; font-weight: 300; color: #fff; letter-spacing: -.02em; line-height: 1; }
+.kpi-v.g { color: #4ade80; }
+.kpi-v.b { color: #60a5fa; }
+.kpi-v.a { color: #fbbf24; }
+.kpi-v.r { color: #f87171; }
+.kpi-s { font-size: 11px; color: rgba(255,255,255,.35); margin-top: 6px; font-family: var(--fm); }
+
+/* SECTIONS */
+.section { margin-bottom: 64px; scroll-margin-top: 56px; }
+.section-hd { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border2); display: flex; align-items: baseline; gap: 16px; }
+.section-num { font-family: var(--fm); font-size: 10px; color: var(--tx3); }
+.section-title { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+.section-sub { font-size: 13px; color: var(--tx2); margin-top: 2px; }
+.divider { height: 1px; background: var(--border); margin: 56px 0; }
+
+/* CARD */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 28px 32px;
+  margin-bottom: 16px;
+}
+.card-hd {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px; flex-wrap: wrap; gap: 12px;
+}
+.card-title { font-size: 13px; font-weight: 500; color: var(--tx2); letter-spacing: .01em; }
+.legend { display: flex; gap: 20px; flex-wrap: wrap; font-family: var(--fm); font-size: 11px; color: var(--tx3); }
+.leg { display: flex; align-items: center; gap: 7px; }
+.leg-sq { width: 10px; height: 10px; flex-shrink: 0; }
+.cw { position: relative; width: 100%; }
+.note {
+  margin-top: 16px; padding: 12px 16px;
+  background: var(--surface2); border-left: 3px solid var(--border2);
+  font-family: var(--fm); font-size: 11px; color: var(--tx2); line-height: 1.6;
+}
+
+/* METRIC GRID */
+.metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 12px; margin-bottom: 20px; }
+.metric-grid.c3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.metric-cell {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 18px 20px;
+}
+.mc-l { font-size: 11px; color: var(--tx3); margin-bottom: 8px; font-family: var(--fm); text-transform: uppercase; letter-spacing: .06em; }
+.mc-v { font-size: 26px; font-weight: 300; letter-spacing: -.02em; color: var(--tx); line-height: 1; }
+.mc-v.g { color: var(--green); }
+.mc-v.b { color: var(--blue-m); }
+.mc-v.a { color: var(--amber-m); }
+.mc-v.r { color: var(--red-m); }
+.mc-s { font-size: 11px; color: var(--tx3); margin-top: 5px; font-family: var(--fm); }
+
+/* CHURN VISUAL */
+.churn-bar-wrap { background: var(--surface2); height: 8px; border-radius: 0; margin-top: 8px; overflow: hidden; }
+.churn-bar { height: 8px; background: var(--red-m); transition: width .3s; }
+
+/* INSIGHTS */
+.ins-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 20px; }
+.ins {
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--border2);
+  padding: 16px 18px; font-size: 13px; line-height: 1.6; color: var(--tx2);
+}
+.ins.g { border-left-color: var(--green-m); }
+.ins.a { border-left-color: var(--amber-m); }
+.ins.r { border-left-color: var(--red-m); }
+.ins.b { border-left-color: var(--blue-m); }
+.ins strong { color: var(--tx); font-weight: 600; display: block; margin-bottom: 4px; }
+
+/* DISC BOX */
+.disc {
+  background: var(--surface); border: 1px solid var(--border);
+  padding: 32px; margin-bottom: 16px;
+}
+.disc-title { font-size: 16px; font-weight: 500; margin-bottom: 20px; color: var(--amber-m); display: flex; align-items: center; gap: 10px; }
+.disc-title::before { content: ''; display: block; width: 4px; height: 20px; background: var(--amber-m); }
+.disc-items { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; }
+.di { background: var(--surface2); border: 1px solid var(--border); padding: 16px 18px; }
+.di-n { font-family: var(--fm); font-size: 10px; color: var(--amber-m); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+.di-t { font-size: 13px; font-weight: 600; color: var(--tx); margin-bottom: 4px; }
+.di-b { font-size: 12px; color: var(--tx2); line-height: 1.6; }
+
+/* CHURN SECTION */
+.churn-section { background: var(--surface); border: 1px solid var(--border); padding: 32px; margin-bottom: 16px; }
+.churn-title { font-size: 13px; font-weight: 500; color: var(--tx2); margin-bottom: 20px; }
+.churn-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.churn-date { font-family: var(--fm); font-size: 11px; color: var(--tx3); width: 56px; flex-shrink: 0; }
+.churn-bar-outer { flex: 1; height: 6px; background: var(--surface2); }
+.churn-bar-inner { height: 6px; background: var(--red-m); }
+.churn-pct { font-family: var(--fm); font-size: 11px; width: 48px; text-align: right; flex-shrink: 0; }
+.churn-abs { font-family: var(--fm); font-size: 11px; color: var(--tx3); width: 60px; text-align: right; flex-shrink: 0; }
+
+/* TABLE */
+.tbl-outer { border: 1px solid var(--border); overflow: hidden; margin-bottom: 16px; }
+.tbl-scroll { overflow-x: auto; max-height: 520px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; font-family: var(--fm); font-size: 12px; }
+thead th {
+  background: var(--tx); color: rgba(255,255,255,.7);
+  font-size: 10px; letter-spacing: .07em; text-transform: uppercase;
+  padding: 10px 14px; text-align: left;
+  border-right: 1px solid rgba(255,255,255,.06);
+  white-space: nowrap; position: sticky; top: 0; z-index: 2;
+  cursor: pointer; user-select: none;
+}
+thead th:hover { color: #fff; }
+thead th.sorted { color: #4ade80; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background .1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--surface2); }
+tbody td { padding: 8px 14px; color: var(--tx2); white-space: nowrap; border-right: 1px solid var(--border); }
+tbody td:last-child { border-right: none; }
+.num { text-align: right; }
+.hi { color: var(--green) !important; font-weight: 500; }
+.lo { color: var(--red-m) !important; }
+.am { color: var(--amber-m) !important; }
+.pill { display: inline-block; padding: 1px 7px; font-size: 10px; font-weight: 500; letter-spacing: .04em; }
+.pg { background: var(--green-l); color: var(--green); }
+.pa { background: var(--amber-l); color: var(--amber); }
+.pr { background: var(--red-l); color: var(--red); }
+
+/* DATE CHIP */
+.dchip { display: inline-block; padding: 2px 8px; font-size: 10px; font-family: var(--fm); border: 1px solid var(--border); color: var(--tx2); background: var(--surface2); }
+
+footer {
+  background: var(--tx); color: rgba(255,255,255,.35);
+  padding: 28px 0; margin-top: 80px;
+}
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-family: var(--fm); font-size: 11px; }
+
+@media(max-width: 900px) {
+  .kpi-strip .wrap { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .metric-grid, .metric-grid.c3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .ins-grid { grid-template-columns: 1fr; }
+  .disc-items { grid-template-columns: 1fr; }
+  .wrap { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">Push Lifecycle</div>
+    <div class="nav-links">
+      <a href="#s1">Visão geral</a>
+      <a href="#s2">Welcome drip</a>
+      <a href="#s3">Brmfrr · dias</a>
+      <a href="#s4">Churn</a>
+      <a href="#s5">Discrepância</a>
+      <a href="#s6">Push a push</a>
+    </div>
+    <div class="nav-meta">Coorte 05/04/2026 · br.mifinanzzas.com</div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="h-left">
+      <div class="h-tag">Push Lifecycle Report</div>
+      <h1><strong>br.mifinanzzas.com</strong><br>Coorte 05 de abril</h1>
+      <div class="h-sub">Análise completa do lifecycle de push — welcomedrip + brmfrr</div>
+    </div>
+    <div class="h-meta">
+      <span><b>Base:</b> 1.359 subs</span>
+      <span><b>Fluxo 1:</b> welcomedrip · 48 pushs · 05/04</span>
+      <span><b>Fluxo 2:</b> brmfrr · 06–17/04</span>
+      <span><b>EPC:</b> US$ 0,06 · <b>Gerado:</b> 17/04/2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="kpi-strip">
+  <div class="wrap">
+    <div class="kpi-cell">
+      <div class="kpi-l">Base da coorte</div>
+      <div class="kpi-v">1.359</div>
+      <div class="kpi-s">receberam p01 em 05/04</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-l">Completaram p48</div>
+      <div class="kpi-v g">461</div>
+      <div class="kpi-s">33,9% de retenção</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-l">Clicks brmfrr total</div>
+      <div class="kpi-v b">631</div>
+      <div class="kpi-s">06 a 17/04 · 12 dias</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-l">Receita estimada (EPC $0,06)</div>
+      <div class="kpi-v a">US$ 37,86</div>
+      <div class="kpi-s">631 clicks × $0,06</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kpi-l">Churn médio de clicks</div>
+      <div class="kpi-v r">−7,3%/dia</div>
+      <div class="kpi-s">geral · −29%/dia nos dias de queda</div>
+    </div>
+  </div>
+  <div class="wrap" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-left:1px solid rgba(255,255,255,.08);border-top:1px solid rgba(255,255,255,.06)">
+    <div class="kpi-cell" style="background:rgba(255,255,255,.02)">
+      <div class="kpi-l">LTV médio por sub (base total)</div>
+      <div class="kpi-v" style="color:#fbbf24;font-size:24px">US$ 0,058</div>
+      <div class="kpi-s">1.319 clicks × $0,06 ÷ 1.359 subs</div>
+    </div>
+    <div class="kpi-cell" style="background:rgba(255,255,255,.02)">
+      <div class="kpi-l">LTV médio por sub no p48</div>
+      <div class="kpi-v" style="color:#4ade80;font-size:24px">US$ 0,172</div>
+      <div class="kpi-s">1.319 clicks × $0,06 ÷ 461 subs</div>
+    </div>
+    <div class="kpi-cell" style="background:rgba(255,255,255,.02)">
+      <div class="kpi-l">Churn médio de clicks (geral)</div>
+      <div class="kpi-v" style="color:#f87171;font-size:24px">−7,3% / dia</div>
+      <div class="kpi-s">incl. dias de crescimento (07, 10, 13/04)</div>
+    </div>
+    <div class="kpi-cell" style="background:rgba(255,255,255,.02)">
+      <div class="kpi-l">Churn médio (só dias de queda)</div>
+      <div class="kpi-v" style="color:#f87171;font-size:24px">−29,0% / dia</div>
+      <div class="kpi-s">8 de 11 dias · base: dia anterior</div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- S1: VISÃO GERAL -->
+<div class="section" id="s1">
+  <div class="section-hd">
+    <span class="section-num">01</span>
+    <div>
+      <div class="section-title">Visão geral — W + dias brmfrr</div>
+      <div class="section-sub">Clicks brutos e subs ativas da coorte 05/04 do welcomedrip até o último dia do brmfrr</div>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric-cell">
+      <div class="mc-l">Clicks W (welcomedrip)</div>
+      <div class="mc-v">688</div>
+      <div class="mc-s">base 100% · 48 pushs</div>
+    </div>
+    <div class="metric-cell">
+      <div class="mc-l">Queda W → dia 1 (06/04)</div>
+      <div class="mc-v r">−88,2%</div>
+      <div class="mc-s">688 → 81 clicks</div>
+    </div>
+    <div class="metric-cell">
+      <div class="mc-l">Pico brmfrr (07/04)</div>
+      <div class="mc-v g">150 clicks</div>
+      <div class="mc-s">único dia > dia 1</div>
+    </div>
+    <div class="metric-cell">
+      <div class="mc-l">Último dia (17/04)</div>
+      <div class="mc-v r">16 clicks</div>
+      <div class="mc-s">−80,2% vs dia 1</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <span class="card-title">Clicks brutos e subs ativas — W (welcomedrip) + dias 06 a 17/04</span>
+      <div class="legend">
+        <div class="leg"><div class="leg-sq" style="background:#1a6b47"></div>Clicks</div>
+        <div class="leg"><div class="leg-sq" style="background:#1a3f7a;opacity:.4"></div>Subs ativas</div>
+      </div>
+    </div>
+    <div class="cw" style="height:320px">
+      <canvas id="c_overview" role="img" aria-label="Clicks brutos e subs ativas do welcomedrip até 17/04 no brmfrr">Clicks: 688 no W, depois 81 a 16 no brmfrr. Subs: 1359 no W, decrescendo até 300 em 17/04.</canvas>
+    </div>
+    <div class="note">
+      <b>Nota metodológica:</b> Dia W = soma total dos 48 pushs do welcomedrip (05/04). No brmfrr, cada ponto representa todos os eventos da coorte 05/04 naquele dia calendário. Os dias 06 e 07/04 mostram mais subs do que o esperado porque parte da coorte completou o welcomedrip ao longo do dia 05 e só entrou no brmfrr em 06 ou 07/04. A partir de 08/04 a curva é monotonicamente decrescente.
+    </div>
+  </div>
+
+  <div class="ins-grid">
+    <div class="ins r">
+      <strong>Queda brutal W → dia 1</strong>
+      De 688 para 81 clicks (−88,2%). O welcomedrip concentra 48 pushs em 24h — o brmfrr tem cadência espaçada ao longo do dia, o que explica a diferença de volume absoluto.
+    </div>
+    <div class="ins a">
+      <strong>Pico no dia 07/04</strong>
+      150 clicks — acima do dia 06 (81). Resultado de mais subs da coorte completando o welcomedrip e entrando no brmfrr + mais campanhas disparadas nesse dia.
+    </div>
+    <div class="ins g">
+      <strong>Estabilização após dia 10</strong>
+      Entre 16–62 clicks/dia. A curva de clicks acompanha a queda de subs ativas, mas o CTR se mantém estável — o núcleo remanescente continua engajado.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- S2: WELCOME DRIP -->
+<div class="section" id="s2">
+  <div class="section-hd">
+    <span class="section-num">02</span>
+    <div>
+      <div class="section-title">Welcomedrip — push a push (p01–p48)</div>
+      <div class="section-sub">Subs ativas, clicks brutos e CTR sobre ativos durante o fluxo welcomedrip em 05/04</div>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    <div class="metric-cell">
+      <div class="mc-l">CTR sobre ativos — p01</div>
+      <div class="mc-v g">22,74%</div>
+      <div class="mc-s">309 clicks · 1.359 subs</div>
+    </div>
+    <div class="metric-cell">
+      <div class="mc-l">CTR sobre ativos — p02</div>
+      <div class="mc-v a">13,56%</div>
+      <div class="mc-s">maior queda entre 2 pushs</div>
+    </div>
+    <div class="metric-cell">
+      <div class="mc-l">CTR médio p03–p48</div>
+      <div class="mc-v b">1,89%</div>
+      <div class="mc-s">estabiliza após p10</div>
+    </div>
+    <div class="metric-cell">
+      <div class="mc-l">CTR sobre ativos — p48</div>
+      <div class="mc-v g">3,38%</div>
+      <div class="mc-s">16 clicks · 474 subs</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <span class="card-title">Subs ativas vs clicks brutos — p01 a p48</span>
+      <div class="legend">
+        <div class="leg"><div class="leg-sq" style="background:#1a3f7a;opacity:.35"></div>Subs ativas</div>
+        <div class="leg"><div class="leg-sq" style="background:#1a6b47"></div>Clicks brutos</div>
+      </div>
+    </div>
+    <div class="cw" style="height:260px">
+      <canvas id="c_wd_main" role="img" aria-label="Subs ativas e clicks brutos por push p01 a p48">Subs caem de 1359 para 474. Clicks de 309 para 16.</canvas>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <span class="card-title">CTR sobre ativos por push (%) — clicks ÷ subs ativas naquele push</span>
+      <div class="legend">
+        <div class="leg"><div class="leg-sq" style="background:#1a6b47"></div>CTR sobre ativos</div>
+      </div>
+    </div>
+    <div class="cw" style="height:200px">
+      <canvas id="c_wd_ctr" role="img" aria-label="CTR sobre ativos por push. Começa em 22.74% caindo até ~1-3%.">CTR decrescente do p01 ao p48.</canvas>
+    </div>
+    <div class="note">
+      <b>Piores:</b> p40 (0,41%) e p41 (0,43%) — revisar copy e horário. &nbsp;·&nbsp;
+      <b>Melhores (excl. p01/p02):</b> p48 (3,38%), p47 (2,93%), p20 (3,31%) — audiência remanescente mais qualificada.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- S3: BRMFRR DIAS -->
+<div class="section" id="s3">
+  <div class="section-hd">
+    <span class="section-num">03</span>
+    <div>
+      <div class="section-title">Brmfrr — performance por dia (06–17/04)</div>
+      <div class="section-sub">Dados da coorte 05/04 agregados por dia calendário no fluxo pushalert/brmfrr</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hd">
+      <span class="card-title">Clicks brutos e subs ativas por dia (escala dupla)</span>
+      <div class="legend">
+        <div class="leg"><div class="leg-sq" style="background:#1a6b47"></div>Clicks</div>
+        <div class="leg"><div class="leg-sq" style="background:#1a3f7a;opacity:.4"></div>Subs ativas</div>
+      </div>
+    </div>
+    <div class="cw" style="height:280px">
+      <canvas id="c_brm_main" role="img" aria-label="Clicks e subs ativas por dia no brmfrr de 06 a 17/04">Clicks: 81, 150, 78, 59, 72, 62, 26, 46, 42, 31, 28, 16. Subs: 674 a 300.</canvas>
+    </div>
+  </div>
+
+  <div class="tbl-outer">
+    <div class="tbl-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th class="num">Subs ativas</th>
+            <th class="num">Received</th>
+            <th class="num">Clicks</th>
+            <th class="num">CTR/ativo</th>
+            <th class="num">Closes</th>
+            <th class="num">Close rate</th>
+            <th class="num">Unsubs*</th>
+            <th class="num">Churn %</th>
+            <th class="num">Queda clicks %</th>
+            <th class="num">Churn clicks</th>
+            <th class="num">Receita (US$)</th>
+          </tr>
+        </thead>
+        <tbody id="tbody_dias"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="note">* Unsubs = subs que deixaram de aparecer nos received vs dia anterior. Pode incluir dispositivos offline — não é desincrição 100% confirmada. Dia 17/04 parcial.</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- S4: BRMFRR PUSH A PUSH -->
+<div class="section" id="s4">
+  <div class="section-hd">
+    <span class="section-num">04</span>
+    <div>
+      <div class="section-title">Brmfrr — detalhamento push a push (06–17/04)</div>
+      <div class="section-sub">537 pushs individuais da coorte 05/04 no fluxo pushalert/brmfrr · clique nos cabeçalhos para ordenar</div>
+    </div>
+  </div>
+
+  <div class="tbl-outer">
+    <div class="tbl-scroll">
+      <table id="tbl_brm">
+        <thead>
+          <tr>
+            <th data-col="n">#</th>
+            <th data-col="data">Data</th>
+            <th data-col="camp">Campanha</th>
+            <th data-col="s" class="num">Subs ativas</th>
+            <th data-col="r" class="num">Received</th>
+            <th data-col="cl" class="num">Clicks</th>
+            <th data-col="ctr" class="num">CTR/ativo</th>
+            <th data-col="co" class="num">Closes</th>
+            <th data-col="cr" class="num">Close rate</th>
+            <th data-col="rec" class="num">Receita (US$)</th>
+            <th>Sinal</th>
+          </tr>
+        </thead>
+        <tbody id="tbody_brm"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- S5: DISCREPÂNCIA -->
+<div class="section" id="s5">
+  <div class="section-hd">
+    <span class="section-num">05</span>
+    <div>
+      <div class="section-title">Discrepância vs PushAlert — justificativa</div>
+      <div class="section-sub">Por que os números do Mesh divergem dos reportados pela plataforma</div>
+    </div>
+  </div>
+
+  <div class="disc">
+    <div class="disc-title">5 causas identificadas empiricamente</div>
+    <div class="disc-items">
+      <div class="di">
+        <div class="di-n">Causa 1 — mais provável</div>
+        <div class="di-t">Push_object vazio ([])</div>
+        <div class="di-b">Muitos eventos chegam com push_object=[] sem URL nem UTM. Nossa query filtra por push_object LIKE '%utm_medium=brmfrr%', excluindo clicks válidos onde o objeto não foi preenchido. Esses clicks existem no PushAlert mas ficam de fora do Mesh.</div>
+      </div>
+      <div class="di">
+        <div class="di-n">Causa 2 — alta probabilidade</div>
+        <div class="di-t">Click no OS vs click no Service Worker</div>
+        <div class="di-b">PushAlert registra o click quando o usuário toca na notificação no sistema operacional. O Mesh registra o evento disparado pelo Service Worker do browser. Se o browser não abre (dispositivo bloqueado, app em segundo plano, timeout), PushAlert conta mas o Mesh não.</div>
+      </div>
+      <div class="di">
+        <div class="di-n">Causa 3</div>
+        <div class="di-t">Sem dedup (SharedMergeTree)</div>
+        <div class="di-b">A tabela push_tracking_events_raw usa SharedMergeTree — não aceita FINAL, sem deduplicação garantida. Pode haver tanto eventos perdidos (Kafka lag) quanto duplicados, dependendo do pipeline.</div>
+      </div>
+      <div class="di">
+        <div class="di-n">Causa 4</div>
+        <div class="di-t">Fuso horário</div>
+        <div class="di-b">O PushAlert agrega por fuso do usuário ou do servidor de envio. O Mesh usa UTC via toDate(ts). Comparações dia a dia podem ter clicks deslocados entre datas, gerando sub ou supercontagem por janela.</div>
+      </div>
+      <div class="di">
+        <div class="di-n">Causa 5</div>
+        <div class="di-t">Filtragem por coorte</div>
+        <div class="di-b">Nossa análise filtra apenas subs que receberam o p01 em 05/04. O PushAlert exibe o total da campanha, incluindo subs de outros dias. Se o PushAlert mostra mais, essa é provavelmente a principal razão.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- S6: PUSH A PUSH WELCOMEDRIP -->
+<div class="section" id="s6">
+  <div class="section-hd">
+    <span class="section-num">06</span>
+    <div>
+      <div class="section-title">Tabela completa — welcomedrip push a push</div>
+      <div class="section-sub">48 pushs individuais · clique nos cabeçalhos para ordenar</div>
+    </div>
+  </div>
+
+  <div class="tbl-outer">
+    <div class="tbl-scroll">
+      <table id="tbl_wd">
+        <thead>
+          <tr>
+            <th data-col="n"># Push</th>
+            <th data-col="subs" class="num">Subs ativas</th>
+            <th data-col="received" class="num">Received</th>
+            <th data-col="clicks" class="num">Clicks</th>
+            <th data-col="ctr" class="num">CTR/ativo</th>
+            <th data-col="closes" class="num">Closes</th>
+            <th data-col="cr" class="num">Close rate</th>
+            <th data-col="receita" class="num">Receita (US$)</th>
+            <th>Sinal</th>
+          </tr>
+        </thead>
+        <tbody id="tbody_wd"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<footer>
+  <div class="wrap">
+    <span>br.mifinanzzas.com · Coorte 05/04/2026 · InCred Mesh · EPC US$ 0,06</span>
+    <span>Gerado em 17/04/2026</span>
+  </div>
+</footer>
+
+<script>
+// ── DEFAULTS ────────────────────────────────────────────
+Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.font.size = 11;
+Chart.defaults.color = '#9a9890';
+Chart.defaults.borderColor = 'rgba(0,0,0,0.06)';
+
+const TOOLTIP_OPTS = {
+  backgroundColor: '#1a1916',
+  titleColor: '#fff',
+  bodyColor: 'rgba(255,255,255,0.7)',
+  borderColor: 'rgba(255,255,255,0.1)',
+  borderWidth: 1,
+  padding: 10,
+  cornerRadius: 2,
+  displayColors: true,
+};
+
+// ── DATA ────────────────────────────────────────────────
+const WD_LABELS = ['p01','p02','p03','p04','p05','p06','p07','p08','p09','p10','p11','p12','p13','p14','p15','p16','p17','p18','p19','p20','p21','p22','p23','p24','p25','p26','p27','p28','p29','p30','p31','p32','p33','p34','p35','p36','p37','p38','p39','p40','p41','p42','p43','p44','p45','p46','p47','p48'];
+const WD_SUBS    = [1359,951,877,824,798,759,765,735,715,703,698,660,641,645,645,635,595,610,610,604,593,585,581,590,599,600,608,591,591,585,573,546,533,526,509,523,521,532,497,493,468,492,472,469,455,435,478,474];
+const WD_CLICKS  = [309,129,74,71,43,48,44,41,30,22,7,9,8,16,14,12,6,7,8,20,5,7,11,6,9,5,14,9,5,10,6,6,7,12,9,11,10,7,6,2,2,7,10,9,11,8,14,16];
+const WD_CLOSES  = [232,180,168,163,147,120,107,117,86,103,90,80,66,82,82,77,63,78,58,49,70,61,62,59,61,64,66,81,72,73,71,75,57,82,64,79,66,77,68,81,78,89,69,78,78,72,90,122];
+const WD_CTR     = [22.74,13.56,8.44,8.62,5.39,6.32,5.75,5.58,4.2,3.13,1,1.36,1.25,2.48,2.17,1.89,1.01,1.15,1.31,3.31,0.84,1.2,1.89,1.02,1.5,0.83,2.3,1.52,0.85,1.71,1.05,1.1,1.31,2.28,1.77,2.1,1.92,1.32,1.21,0.41,0.43,1.42,2.12,1.92,2.42,1.84,2.93,3.38];
+
+const BRM = [
+  {d:'06/04',s:674, r:4824,  cl:81,  co:706},
+  {d:'07/04',s:693, r:10492, cl:150, co:1372},
+  {d:'08/04',s:595, r:7961,  cl:78,  co:1020},
+  {d:'09/04',s:514, r:7533,  cl:59,  co:753},
+  {d:'10/04',s:461, r:7054,  cl:72,  co:657},
+  {d:'11/04',s:429, r:6745,  cl:62,  co:578},
+  {d:'12/04',s:397, r:6589,  cl:26,  co:442},
+  {d:'13/04',s:365, r:5911,  cl:46,  co:391},
+  {d:'14/04',s:359, r:6299,  cl:42,  co:409},
+  {d:'15/04',s:340, r:5077,  cl:31,  co:331},
+  {d:'16/04',s:326, r:5166,  cl:28,  co:293},
+  {d:'17/04',s:300, r:3363,  cl:16,  co:212},
+];
+
+// ── CHART: OVERVIEW ─────────────────────────────────────
+const ovLabels = ['W (drip)', ...BRM.map(d=>d.d)];
+const ovClicks = [688, ...BRM.map(d=>d.cl)];
+const ovSubs   = [1359, ...BRM.map(d=>d.s)];
+
+new Chart(document.getElementById('c_overview'), {
+  type:'bar',
+  data:{
+    labels: ovLabels,
+    datasets:[
+      {label:'Subs ativas', data:ovSubs, backgroundColor:'rgba(26,63,122,0.18)', borderColor:'rgba(26,63,122,0.35)', borderWidth:1, yAxisID:'yS', order:2},
+      {label:'Clicks', data:ovClicks, type:'line', borderColor:'#1a6b47', backgroundColor:'rgba(26,107,71,0.06)', borderWidth:2, pointRadius:5, pointHoverRadius:7, pointBackgroundColor:ovClicks.map((v,i)=>i===0?'#c07800':v===Math.max(...ovClicks.slice(1))?'#1a6b47':'#5a5850'), pointBorderColor:'#f7f6f3', pointBorderWidth:2, tension:0.25, fill:true, yAxisID:'yC', order:1}
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{...TOOLTIP_OPTS, callbacks:{label:c=>c.dataset.label==='Clicks'?`Clicks: ${c.raw} (${(c.raw/688*100).toFixed(1)}% do W)`:`Subs ativas: ${c.raw.toLocaleString('pt-BR')}`}}},
+    scales:{
+      x:{grid:{display:false}, ticks:{font:{size:11}}},
+      yS:{position:'right', ticks:{callback:v=>v.toLocaleString('pt-BR')}, grid:{display:false}, title:{display:true,text:'subs ativas',font:{size:10}}},
+      yC:{position:'left', ticks:{}, grid:{color:'rgba(0,0,0,0.04)'}, title:{display:true,text:'clicks',font:{size:10}}}
+    }
+  }
+});
+
+// ── CHART: WELCOMEDRIP MAIN ──────────────────────────────
+new Chart(document.getElementById('c_wd_main'), {
+  type:'bar',
+  data:{
+    labels:WD_LABELS,
+    datasets:[
+      {label:'Subs ativas', data:WD_SUBS, backgroundColor:'rgba(26,63,122,0.15)', borderColor:'rgba(26,63,122,0.3)', borderWidth:1, yAxisID:'yS', order:2},
+      {label:'Clicks', data:WD_CLICKS, type:'line', borderColor:'#1a6b47', backgroundColor:'transparent', borderWidth:2, pointRadius:3, pointHoverRadius:7, pointBackgroundColor:WD_CLICKS.map(v=>v>=50?'#1a6b47':v>=15?'#c07800':'#5a5850'), pointBorderColor:'#f7f6f3', pointBorderWidth:1.5, tension:0.25, yAxisID:'yC', order:1}
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{...TOOLTIP_OPTS, callbacks:{label:c=>c.dataset.label==='Clicks'?`Clicks: ${c.raw}`:`Subs: ${c.raw.toLocaleString('pt-BR')}`}}},
+    scales:{
+      x:{ticks:{autoSkip:true,maxTicksLimit:12}, grid:{display:false}},
+      yS:{position:'right', ticks:{callback:v=>v.toLocaleString('pt-BR')}, grid:{display:false}, title:{display:true,text:'subs',font:{size:10}}},
+      yC:{position:'left', ticks:{}, grid:{color:'rgba(0,0,0,0.04)'}, title:{display:true,text:'clicks',font:{size:10}}}
+    }
+  }
+});
+
+// ── CHART: WELCOMEDRIP CTR ───────────────────────────────
+new Chart(document.getElementById('c_wd_ctr'), {
+  type:'line',
+  data:{
+    labels:WD_LABELS,
+    datasets:[{
+      label:'CTR sobre ativos (%)',
+      data:WD_CTR,
+      borderColor:'#1a6b47', backgroundColor:'rgba(26,107,71,0.06)',
+      borderWidth:1.5, pointRadius:3, pointHoverRadius:7, pointBackgroundColor:WD_CTR.map(v=>v>=5?'#1a6b47':v<=0.5?'#c02020':'#c07800'), pointBorderColor:'#f7f6f3', pointBorderWidth:1.5, tension:0.25, fill:true
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{...TOOLTIP_OPTS, callbacks:{label:c=>`CTR: ${c.raw.toFixed(2)}%`}}},
+    scales:{
+      x:{ticks:{autoSkip:true,maxTicksLimit:12}, grid:{display:false}},
+      y:{ticks:{callback:v=>v+'%'}, grid:{color:'rgba(0,0,0,0.04)'}}
+    }
+  }
+});
+
+// ── CHART: BRMFRR MAIN ──────────────────────────────────
+new Chart(document.getElementById('c_brm_main'), {
+  type:'bar',
+  data:{
+    labels: BRM.map(d=>d.d),
+    datasets:[
+      {label:'Subs ativas', data:BRM.map(d=>d.s), backgroundColor:'rgba(26,63,122,0.18)', borderColor:'rgba(26,63,122,0.35)', borderWidth:1, yAxisID:'yS', order:2},
+      {label:'Clicks', data:BRM.map(d=>d.cl), type:'line', borderColor:'#1a6b47', backgroundColor:'rgba(26,107,71,0.06)', borderWidth:2, pointRadius:5, pointHoverRadius:7, pointBackgroundColor:BRM.map(d=>d.cl===150?'#1a6b47':'#5a5850'), pointBorderColor:'#f7f6f3', pointBorderWidth:2, tension:0.25, fill:true, yAxisID:'yC', order:1}
+    ]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{...TOOLTIP_OPTS, callbacks:{
+      title:c=>`${BRM[c[0].dataIndex].d}`,
+      label:c=>{
+        const d=BRM[c[0].dataIndex];
+        if(c.dataset.label==='Clicks') return [`Clicks: ${d.cl}`, `CTR/ativo: ${(d.cl/d.s*100).toFixed(2)}%`, `Receita: US$ ${(d.cl*0.06).toFixed(2)}`];
+        return `Subs ativas: ${d.s.toLocaleString('pt-BR')}`;
+      }
+    }}},
+    scales:{
+      x:{grid:{display:false}, ticks:{font:{size:12}}},
+      yS:{position:'right', ticks:{callback:v=>v.toLocaleString('pt-BR')}, grid:{display:false}, title:{display:true,text:'subs ativas',font:{size:10}}},
+      yC:{position:'left', ticks:{}, grid:{color:'rgba(0,0,0,0.04)'}, title:{display:true,text:'clicks',font:{size:10}}}
+    }
+  }
+});
+
+// ── CHURN DATA (CLICK-BASED) ────────────────────────────
+const PEAK_CLICKS = 150; // dia 07/04
+const churnData = BRM.map((d,i)=>{
+  const vsAnterior = i===0 ? null : BRM[i-1].cl;
+  const diffAnterior = vsAnterior !== null ? d.cl - vsAnterior : null;
+  const pctAnterior = vsAnterior !== null ? +((diffAnterior/vsAnterior)*100).toFixed(1) : null;
+  const vsPico = +((d.cl - PEAK_CLICKS)/PEAK_CLICKS*100).toFixed(1);
+  return {
+    d: d.d, cl: d.cl, s: d.s,
+    diffAnterior, pctAnterior,
+    vsPico,
+    isGrowth: pctAnterior !== null && pctAnterior > 0
+  };
+});
+
+// ── TABELA BRMFRR PUSH A PUSH ────────────────────────────
+const BRM_PUSH = [
+  {n:1,data:'06/04',camp:'426416223',s:1,r:12,cl:0,co:2},{n:2,data:'06/04',camp:'427152126',s:1,r:6,cl:0,co:0},{n:3,data:'06/04',camp:'427543460',s:1,r:7,cl:0,co:0},{n:4,data:'06/04',camp:'427854338',s:1,r:7,cl:0,co:1},{n:5,data:'06/04',camp:'427872308',s:1,r:9,cl:0,co:0},{n:6,data:'06/04',camp:'427966272',s:1,r:5,cl:0,co:0},{n:7,data:'06/04',camp:'428023009',s:1,r:7,cl:0,co:1},{n:8,data:'06/04',camp:'428031335',s:1,r:8,cl:0,co:2},{n:9,data:'06/04',camp:'428088826',s:1,r:11,cl:0,co:0},{n:10,data:'06/04',camp:'428126239',s:1,r:13,cl:0,co:1},{n:11,data:'06/04',camp:'428157902',s:1,r:6,cl:0,co:1},{n:12,data:'06/04',camp:'428172466',s:1,r:5,cl:0,co:1},{n:13,data:'06/04',camp:'428199990',s:1,r:5,cl:0,co:1},{n:14,data:'06/04',camp:'428215309',s:1,r:3,cl:0,co:0},{n:15,data:'06/04',camp:'428235182',s:1,r:8,cl:0,co:0},{n:16,data:'06/04',camp:'428278525',s:1,r:11,cl:0,co:0},{n:17,data:'06/04',camp:'428287394',s:1,r:17,cl:1,co:2},{n:18,data:'06/04',camp:'428295464',s:1,r:14,cl:0,co:1},{n:19,data:'06/04',camp:'428303480',s:1,r:7,cl:0,co:1},{n:20,data:'06/04',camp:'428331511',s:1,r:10,cl:0,co:0},{n:21,data:'06/04',camp:'428342028',s:1,r:11,cl:0,co:0},{n:22,data:'06/04',camp:'428351256',s:1,r:10,cl:0,co:0},{n:23,data:'06/04',camp:'428367644',s:1,r:7,cl:0,co:1},{n:24,data:'06/04',camp:'428385025',s:1,r:5,cl:0,co:2},{n:25,data:'06/04',camp:'428402692',s:1,r:6,cl:0,co:2},{n:26,data:'06/04',camp:'428421275',s:1,r:12,cl:0,co:4},{n:27,data:'06/04',camp:'428436376',s:1,r:8,cl:0,co:1},{n:28,data:'06/04',camp:'428447612',s:1,r:9,cl:0,co:0},{n:29,data:'06/04',camp:'428457007',s:1,r:5,cl:0,co:1},{n:30,data:'06/04',camp:'428466637',s:1,r:7,cl:0,co:0},{n:31,data:'06/04',camp:'428475561',s:1,r:7,cl:0,co:1},{n:32,data:'06/04',camp:'428483919',s:1,r:10,cl:0,co:0},{n:33,data:'06/04',camp:'428492020',s:1,r:13,cl:0,co:1},{n:34,data:'06/04',camp:'428500738',s:1,r:11,cl:1,co:2},{n:35,data:'06/04',camp:'428509032',s:1,r:10,cl:1,co:1},{n:36,data:'06/04',camp:'428518404',s:2,r:14,cl:1,co:1},{n:37,data:'06/04',camp:'428527036',s:3,r:11,cl:0,co:3},{n:38,data:'06/04',camp:'428534831',s:26,r:35,cl:2,co:3},{n:39,data:'06/04',camp:'428543294',s:47,r:56,cl:0,co:13},{n:40,data:'06/04',camp:'428552115',s:71,r:84,cl:0,co:14},{n:41,data:'06/04',camp:'428559602',s:56,r:59,cl:1,co:12},{n:42,data:'06/04',camp:'428575377',s:61,r:67,cl:0,co:14},{n:43,data:'06/04',camp:'428591166',s:56,r:63,cl:1,co:7},{n:44,data:'06/04',camp:'428605615',s:62,r:66,cl:2,co:5},{n:45,data:'06/04',camp:'428620966',s:48,r:55,cl:0,co:3},{n:46,data:'06/04',camp:'428635704',s:56,r:64,cl:0,co:1},{n:47,data:'06/04',camp:'428651388',s:54,r:61,cl:0,co:4},{n:48,data:'06/04',camp:'428665301',s:72,r:84,cl:0,co:1},{n:49,data:'06/04',camp:'428675421',s:64,r:72,cl:0,co:5},{n:50,data:'06/04',camp:'428682204',s:74,r:80,cl:1,co:3},{n:51,data:'06/04',camp:'428687962',s:72,r:82,cl:0,co:3},{n:52,data:'06/04',camp:'428694573',s:70,r:81,cl:1,co:10},{n:53,data:'06/04',camp:'428701103',s:64,r:75,cl:1,co:7},{n:54,data:'06/04',camp:'428708151',s:65,r:73,cl:0,co:9},{n:55,data:'06/04',camp:'428724892',s:65,r:75,cl:1,co:6},{n:56,data:'06/04',camp:'428744110',s:70,r:79,cl:0,co:9},{n:57,data:'06/04',camp:'428757333',s:63,r:64,cl:2,co:9},{n:58,data:'06/04',camp:'428765683',s:85,r:95,cl:0,co:4},{n:59,data:'06/04',camp:'428774386',s:75,r:80,cl:2,co:10},{n:60,data:'06/04',camp:'428785042',s:87,r:101,cl:4,co:12},{n:61,data:'06/04',camp:'428796143',s:82,r:89,cl:2,co:17},{n:62,data:'06/04',camp:'428808995',s:107,r:114,cl:3,co:23},{n:63,data:'06/04',camp:'428822609',s:97,r:106,cl:1,co:16},{n:64,data:'06/04',camp:'428841831',s:136,r:142,cl:3,co:19},{n:65,data:'06/04',camp:'428861849',s:115,r:120,cl:2,co:22},{n:66,data:'06/04',camp:'428881865',s:129,r:139,cl:5,co:19},{n:67,data:'06/04',camp:'428902092',s:135,r:137,cl:5,co:27},{n:68,data:'06/04',camp:'428918090',s:147,r:150,cl:3,co:24},{n:69,data:'06/04',camp:'428931261',s:163,r:168,cl:3,co:31},{n:70,data:'06/04',camp:'428944370',s:204,r:199,cl:9,co:27},{n:71,data:'06/04',camp:'428957585',s:192,r:197,cl:3,co:36},{n:72,data:'06/04',camp:'428971578',s:229,r:231,cl:2,co:31},{n:73,data:'06/04',camp:'428984715',s:220,r:221,cl:4,co:46},{n:74,data:'06/04',camp:'429011066',s:234,r:235,cl:5,co:52},{n:75,data:'06/04',camp:'429022509',s:244,r:244,cl:1,co:51},{n:76,data:'06/04',camp:'429034561',s:235,r:234,cl:2,co:49},{n:77,data:'06/04',camp:'429046347',s:251,r:250,cl:5,co:38},{n:78,data:'06/04',camp:'429056725',s:250,r:243,cl:6,co:42},
+  {n:79,data:'07/04',camp:'426662482',s:1,r:10,cl:0,co:0},{n:80,data:'07/04',camp:'427781936',s:1,r:7,cl:0,co:1},{n:81,data:'07/04',camp:'429066195',s:263,r:261,cl:2,co:45},{n:82,data:'07/04',camp:'429075563',s:235,r:238,cl:3,co:33},{n:83,data:'07/04',camp:'429085168',s:243,r:240,cl:1,co:36},{n:84,data:'07/04',camp:'429093543',s:235,r:238,cl:3,co:35},{n:85,data:'07/04',camp:'429102280',s:221,r:227,cl:4,co:19},{n:86,data:'07/04',camp:'429111068',s:219,r:223,cl:5,co:20},{n:87,data:'07/04',camp:'429127905',s:273,r:277,cl:3,co:17},{n:88,data:'07/04',camp:'429144243',s:242,r:249,cl:0,co:15},{n:89,data:'07/04',camp:'429161198',s:250,r:259,cl:0,co:13},{n:90,data:'07/04',camp:'429176111',s:262,r:272,cl:0,co:15},{n:91,data:'07/04',camp:'429192792',s:255,r:261,cl:4,co:11},{n:92,data:'07/04',camp:'429203506',s:261,r:266,cl:1,co:11},{n:93,data:'07/04',camp:'429214406',s:255,r:263,cl:1,co:16},{n:94,data:'07/04',camp:'429221017',s:273,r:273,cl:2,co:26},{n:95,data:'07/04',camp:'429228001',s:267,r:268,cl:4,co:33},{n:96,data:'07/04',camp:'429234803',s:250,r:251,cl:4,co:37},{n:97,data:'07/04',camp:'429241747',s:245,r:247,cl:4,co:25},{n:98,data:'07/04',camp:'429249007',s:269,r:275,cl:6,co:31},{n:99,data:'07/04',camp:'429265849',s:250,r:258,cl:3,co:29},{n:100,data:'07/04',camp:'429284092',s:237,r:233,cl:1,co:38},{n:101,data:'07/04',camp:'429297261',s:236,r:235,cl:3,co:34},{n:102,data:'07/04',camp:'429305588',s:242,r:242,cl:3,co:35},{n:103,data:'07/04',camp:'429315283',s:249,r:250,cl:2,co:31},{n:104,data:'07/04',camp:'429326496',s:248,r:249,cl:0,co:32},{n:105,data:'07/04',camp:'429338748',s:258,r:262,cl:3,co:40},{n:106,data:'07/04',camp:'429350368',s:255,r:255,cl:5,co:41},{n:107,data:'07/04',camp:'429366705',s:246,r:243,cl:7,co:41},{n:108,data:'07/04',camp:'429387023',s:250,r:244,cl:4,co:49},{n:109,data:'07/04',camp:'429407395',s:244,r:246,cl:7,co:41},{n:110,data:'07/04',camp:'429428074',s:219,r:225,cl:1,co:31},{n:111,data:'07/04',camp:'429449329',s:233,r:238,cl:4,co:36},{n:112,data:'07/04',camp:'429462466',s:219,r:228,cl:1,co:30},{n:113,data:'07/04',camp:'429475849',s:222,r:233,cl:4,co:31},{n:114,data:'07/04',camp:'429490231',s:212,r:215,cl:6,co:36},{n:115,data:'07/04',camp:'429502543',s:242,r:250,cl:4,co:42},{n:116,data:'07/04',camp:'429515396',s:245,r:242,cl:5,co:42},{n:117,data:'07/04',camp:'429527347',s:236,r:241,cl:5,co:47},{n:118,data:'07/04',camp:'429538535',s:228,r:231,cl:6,co:39},{n:119,data:'07/04',camp:'429550056',s:229,r:232,cl:6,co:44},{n:120,data:'07/04',camp:'429561336',s:242,r:241,cl:2,co:40},{n:121,data:'07/04',camp:'429571327',s:217,r:215,cl:6,co:42},{n:122,data:'07/04',camp:'429583284',s:233,r:234,cl:8,co:35},{n:123,data:'07/04',camp:'429593951',s:205,r:208,cl:6,co:32},
+  {n:124,data:'08/04',camp:'427836936',s:1,r:4,cl:0,co:0},{n:125,data:'08/04',camp:'427935499',s:1,r:10,cl:0,co:1},{n:126,data:'08/04',camp:'427995225',s:1,r:5,cl:0,co:0},{n:127,data:'08/04',camp:'429604479',s:209,r:211,cl:3,co:31},{n:128,data:'08/04',camp:'429613153',s:204,r:216,cl:4,co:32},{n:129,data:'08/04',camp:'429622892',s:203,r:216,cl:4,co:19},{n:130,data:'08/04',camp:'429631987',s:193,r:202,cl:1,co:31},{n:131,data:'08/04',camp:'429641057',s:206,r:213,cl:2,co:21},{n:132,data:'08/04',camp:'429650217',s:191,r:195,cl:1,co:25},{n:133,data:'08/04',camp:'429668102',s:162,r:168,cl:2,co:17},{n:134,data:'08/04',camp:'429685030',s:164,r:176,cl:1,co:11},{n:135,data:'08/04',camp:'429711819',s:180,r:195,cl:0,co:6},{n:136,data:'08/04',camp:'429730412',s:187,r:198,cl:0,co:9},{n:137,data:'08/04',camp:'429758687',s:222,r:237,cl:1,co:11},{n:138,data:'08/04',camp:'429765307',s:200,r:211,cl:1,co:24},{n:139,data:'08/04',camp:'429771869',s:225,r:233,cl:0,co:28},{n:140,data:'08/04',camp:'429778449',s:215,r:217,cl:1,co:26},{n:141,data:'08/04',camp:'429785652',s:195,r:196,cl:1,co:29},{n:142,data:'08/04',camp:'429799594',s:195,r:197,cl:2,co:26},{n:143,data:'08/04',camp:'429815809',s:212,r:220,cl:5,co:27},{n:144,data:'08/04',camp:'429833244',s:185,r:193,cl:1,co:23},{n:145,data:'08/04',camp:'429843376',s:223,r:227,cl:1,co:32},{n:146,data:'08/04',camp:'429852956',s:193,r:193,cl:4,co:32},{n:147,data:'08/04',camp:'429863408',s:194,r:203,cl:1,co:18},{n:148,data:'08/04',camp:'429873809',s:207,r:209,cl:1,co:37},{n:149,data:'08/04',camp:'429889626',s:217,r:226,cl:5,co:36},{n:150,data:'08/04',camp:'429906074',s:206,r:204,cl:1,co:39},{n:151,data:'08/04',camp:'429928034',s:202,r:205,cl:0,co:34},{n:152,data:'08/04',camp:'429944692',s:209,r:210,cl:3,co:26},{n:153,data:'08/04',camp:'429966524',s:190,r:196,cl:4,co:23},{n:154,data:'08/04',camp:'429986538',s:202,r:208,cl:8,co:28},{n:155,data:'08/04',camp:'430017117',s:186,r:184,cl:1,co:28},{n:156,data:'08/04',camp:'430036494',s:194,r:199,cl:3,co:27},{n:157,data:'08/04',camp:'430052555',s:175,r:177,cl:3,co:26},{n:158,data:'08/04',camp:'430068775',s:189,r:195,cl:3,co:24},{n:159,data:'08/04',camp:'430083578',s:184,r:189,cl:3,co:27},{n:160,data:'08/04',camp:'430099391',s:185,r:193,cl:2,co:30},{n:161,data:'08/04',camp:'430114759',s:174,r:184,cl:2,co:22},{n:162,data:'08/04',camp:'430129424',s:201,r:204,cl:0,co:29},{n:163,data:'08/04',camp:'430144505',s:198,r:201,cl:1,co:32},{n:164,data:'08/04',camp:'430159761',s:193,r:199,cl:1,co:28},{n:165,data:'08/04',camp:'430174945',s:186,r:194,cl:1,co:33},
+  {n:166,data:'09/04',camp:'430190106',s:196,r:200,cl:0,co:27},{n:167,data:'09/04',camp:'430204969',s:184,r:183,cl:1,co:25},{n:168,data:'09/04',camp:'430220557',s:193,r:201,cl:4,co:20},{n:169,data:'09/04',camp:'430235458',s:188,r:194,cl:1,co:25},{n:170,data:'09/04',camp:'430250438',s:183,r:192,cl:2,co:19},{n:171,data:'09/04',camp:'430264442',s:157,r:163,cl:1,co:13},{n:172,data:'09/04',camp:'430283112',s:169,r:176,cl:1,co:9},{n:173,data:'09/04',camp:'430300115',s:147,r:155,cl:0,co:9},{n:174,data:'09/04',camp:'430317203',s:151,r:159,cl:0,co:6},{n:175,data:'09/04',camp:'430332084',s:159,r:163,cl:1,co:8},{n:176,data:'09/04',camp:'430348353',s:164,r:172,cl:1,co:4},{n:177,data:'09/04',camp:'430359315',s:187,r:195,cl:0,co:10},{n:178,data:'09/04',camp:'430366214',s:157,r:168,cl:0,co:6},{n:179,data:'09/04',camp:'430373777',s:166,r:177,cl:1,co:10},{n:180,data:'09/04',camp:'430381170',s:177,r:182,cl:0,co:20},{n:181,data:'09/04',camp:'430388315',s:181,r:194,cl:0,co:19},{n:182,data:'09/04',camp:'430395649',s:180,r:184,cl:1,co:16},{n:183,data:'09/04',camp:'430402979',s:169,r:170,cl:1,co:17},{n:184,data:'09/04',camp:'430418484',s:156,r:161,cl:2,co:16},{n:185,data:'09/04',camp:'430435975',s:157,r:164,cl:1,co:18},{n:186,data:'09/04',camp:'430451370',s:161,r:167,cl:3,co:14},{n:187,data:'09/04',camp:'430461340',s:166,r:173,cl:1,co:22},{n:188,data:'09/04',camp:'430472480',s:157,r:163,cl:1,co:23},{n:189,data:'09/04',camp:'430484283',s:173,r:177,cl:5,co:17},{n:190,data:'09/04',camp:'430495107',s:187,r:198,cl:0,co:16},{n:191,data:'09/04',camp:'430506922',s:159,r:163,cl:1,co:16},{n:192,data:'09/04',camp:'430518574',s:151,r:157,cl:1,co:24},{n:193,data:'09/04',camp:'430533565',s:159,r:172,cl:4,co:17},{n:194,data:'09/04',camp:'430553514',s:147,r:159,cl:1,co:23},{n:195,data:'09/04',camp:'430573689',s:155,r:162,cl:1,co:11},{n:196,data:'09/04',camp:'430593898',s:159,r:162,cl:4,co:30},{n:197,data:'09/04',camp:'430612965',s:177,r:187,cl:1,co:11},{n:198,data:'09/04',camp:'430627262',s:172,r:179,cl:4,co:25},{n:199,data:'09/04',camp:'430639558',s:173,r:179,cl:1,co:17},{n:200,data:'09/04',camp:'430652756',s:154,r:155,cl:1,co:22},{n:201,data:'09/04',camp:'430664405',s:192,r:203,cl:3,co:15},{n:202,data:'09/04',camp:'430674760',s:164,r:162,cl:3,co:26},{n:203,data:'09/04',camp:'430685702',s:177,r:190,cl:1,co:18},{n:204,data:'09/04',camp:'430696810',s:156,r:163,cl:0,co:17},{n:205,data:'09/04',camp:'430707502',s:168,r:177,cl:1,co:19},{n:206,data:'09/04',camp:'430718218',s:172,r:175,cl:4,co:27},{n:207,data:'09/04',camp:'430729287',s:175,r:185,cl:2,co:16},{n:208,data:'09/04',camp:'430738461',s:161,r:166,cl:1,co:25},
+  {n:209,data:'10/04',camp:'430747741',s:178,r:188,cl:2,co:14},{n:210,data:'10/04',camp:'430755991',s:162,r:168,cl:5,co:18},{n:211,data:'10/04',camp:'430765237',s:167,r:177,cl:2,co:12},{n:212,data:'10/04',camp:'430773840',s:158,r:166,cl:2,co:19},{n:213,data:'10/04',camp:'430782265',s:138,r:148,cl:0,co:10},{n:214,data:'10/04',camp:'430790931',s:126,r:136,cl:2,co:10},{n:215,data:'10/04',camp:'430808097',s:148,r:154,cl:3,co:12},{n:216,data:'10/04',camp:'430824583',s:136,r:147,cl:0,co:6},{n:217,data:'10/04',camp:'430840569',s:136,r:141,cl:0,co:3},{n:218,data:'10/04',camp:'430855198',s:138,r:141,cl:0,co:6},{n:219,data:'10/04',camp:'430871481',s:145,r:152,cl:0,co:7},{n:220,data:'10/04',camp:'430885112',s:158,r:163,cl:0,co:10},{n:221,data:'10/04',camp:'430892305',s:154,r:164,cl:3,co:8},{n:222,data:'10/04',camp:'430899204',s:174,r:182,cl:1,co:17},{n:223,data:'10/04',camp:'430906150',s:156,r:164,cl:2,co:12},{n:224,data:'10/04',camp:'430913240',s:184,r:197,cl:0,co:16},{n:225,data:'10/04',camp:'430920429',s:151,r:156,cl:1,co:17},{n:226,data:'10/04',camp:'430927728',s:156,r:163,cl:1,co:18},{n:227,data:'10/04',camp:'430942994',s:147,r:157,cl:1,co:11},{n:228,data:'10/04',camp:'430958660',s:138,r:141,cl:2,co:11},{n:229,data:'10/04',camp:'430974261',s:137,r:149,cl:0,co:16},{n:230,data:'10/04',camp:'430983166',s:152,r:160,cl:0,co:17},{n:231,data:'10/04',camp:'430993349',s:162,r:168,cl:2,co:15},{n:232,data:'10/04',camp:'431006613',s:151,r:153,cl:3,co:15},{n:233,data:'10/04',camp:'431019696',s:157,r:163,cl:0,co:19},{n:234,data:'10/04',camp:'431029951',s:154,r:161,cl:6,co:21},{n:235,data:'10/04',camp:'431044284',s:154,r:158,cl:3,co:14},{n:236,data:'10/04',camp:'431062417',s:154,r:157,cl:1,co:16},{n:237,data:'10/04',camp:'431080950',s:146,r:157,cl:1,co:17},{n:238,data:'10/04',camp:'431098930',s:174,r:183,cl:1,co:15},{n:239,data:'10/04',camp:'431117750',s:157,r:165,cl:3,co:16},{n:240,data:'10/04',camp:'431132435',s:156,r:168,cl:1,co:15},{n:241,data:'10/04',camp:'431144262',s:150,r:160,cl:2,co:14},{n:242,data:'10/04',camp:'431154787',s:157,r:166,cl:1,co:21},{n:243,data:'10/04',camp:'431167137',s:151,r:158,cl:3,co:22},{n:244,data:'10/04',camp:'431180589',s:162,r:172,cl:2,co:20},{n:245,data:'10/04',camp:'431191255',s:172,r:182,cl:2,co:22},{n:246,data:'10/04',camp:'431202243',s:173,r:187,cl:3,co:24},{n:247,data:'10/04',camp:'431212623',s:168,r:179,cl:2,co:18},{n:248,data:'10/04',camp:'431223807',s:174,r:185,cl:3,co:23},{n:249,data:'10/04',camp:'431233482',s:183,r:193,cl:1,co:19},{n:250,data:'10/04',camp:'431244345',s:163,r:169,cl:1,co:16},{n:251,data:'10/04',camp:'431253149',s:153,r:164,cl:2,co:25},
+  {n:252,data:'11/04',camp:'431261952',s:171,r:178,cl:2,co:17},{n:253,data:'11/04',camp:'431270643',s:149,r:157,cl:4,co:17},{n:254,data:'11/04',camp:'431279642',s:160,r:174,cl:1,co:17},{n:255,data:'11/04',camp:'431287607',s:170,r:178,cl:0,co:17},{n:256,data:'11/04',camp:'431295377',s:165,r:181,cl:1,co:13},{n:257,data:'11/04',camp:'431304093',s:169,r:191,cl:3,co:15},{n:258,data:'11/04',camp:'431320809',s:130,r:144,cl:3,co:13},{n:259,data:'11/04',camp:'431337176',s:130,r:144,cl:0,co:12},{n:260,data:'11/04',camp:'431353197',s:131,r:142,cl:0,co:3},{n:261,data:'11/04',camp:'431367664',s:123,r:139,cl:0,co:4},{n:262,data:'11/04',camp:'431383138',s:125,r:134,cl:0,co:4},{n:263,data:'11/04',camp:'431394652',s:146,r:155,cl:0,co:5},{n:264,data:'11/04',camp:'431408564',s:128,r:141,cl:1,co:4},{n:265,data:'11/04',camp:'431419684',s:150,r:165,cl:1,co:9},{n:266,data:'11/04',camp:'431426353',s:133,r:138,cl:0,co:9},{n:267,data:'11/04',camp:'431432638',s:147,r:157,cl:2,co:9},{n:268,data:'11/04',camp:'431439739',s:139,r:151,cl:1,co:12},{n:269,data:'11/04',camp:'431446923',s:155,r:162,cl:1,co:15},{n:270,data:'11/04',camp:'431461428',s:146,r:149,cl:2,co:19},{n:271,data:'11/04',camp:'431479362',s:157,r:162,cl:1,co:17},{n:272,data:'11/04',camp:'431496740',s:147,r:158,cl:1,co:15},{n:273,data:'11/04',camp:'431514021',s:151,r:163,cl:2,co:20},{n:274,data:'11/04',camp:'431523005',s:152,r:167,cl:1,co:16},{n:275,data:'11/04',camp:'431531862',s:148,r:159,cl:1,co:15},{n:276,data:'11/04',camp:'431541748',s:166,r:173,cl:2,co:23},{n:277,data:'11/04',camp:'431555911',s:147,r:158,cl:3,co:14},{n:278,data:'11/04',camp:'431572451',s:149,r:163,cl:4,co:13},{n:279,data:'11/04',camp:'431589259',s:147,r:158,cl:2,co:14},{n:280,data:'11/04',camp:'431606910',s:155,r:168,cl:2,co:13},{n:281,data:'11/04',camp:'431624212',s:146,r:158,cl:5,co:19},{n:282,data:'11/04',camp:'431635510',s:157,r:162,cl:2,co:14},{n:283,data:'11/04',camp:'431645291',s:135,r:145,cl:1,co:19},{n:284,data:'11/04',camp:'431655218',s:164,r:174,cl:2,co:11},{n:285,data:'11/04',camp:'431665243',s:146,r:160,cl:0,co:16},{n:286,data:'11/04',camp:'431674834',s:170,r:183,cl:3,co:15},{n:287,data:'11/04',camp:'431683722',s:162,r:165,cl:2,co:13},{n:288,data:'11/04',camp:'431691936',s:158,r:178,cl:1,co:14},{n:289,data:'11/04',camp:'431701602',s:163,r:178,cl:2,co:20},{n:290,data:'11/04',camp:'431709832',s:156,r:171,cl:0,co:16},{n:291,data:'11/04',camp:'431718494',s:140,r:155,cl:1,co:12},{n:292,data:'11/04',camp:'431727531',s:148,r:161,cl:0,co:17},{n:293,data:'11/04',camp:'431735373',s:144,r:152,cl:0,co:16},
+  {n:294,data:'12/04',camp:'427985613',s:1,r:9,cl:0,co:0},{n:295,data:'12/04',camp:'431742882',s:154,r:169,cl:0,co:14},{n:296,data:'12/04',camp:'431751060',s:152,r:165,cl:0,co:12},{n:297,data:'12/04',camp:'431760995',s:143,r:161,cl:1,co:9},{n:298,data:'12/04',camp:'431770290',s:153,r:171,cl:0,co:12},{n:299,data:'12/04',camp:'431777986',s:156,r:170,cl:0,co:12},{n:300,data:'12/04',camp:'431785676',s:124,r:139,cl:0,co:9},{n:301,data:'12/04',camp:'431800925',s:180,r:195,cl:0,co:7},{n:302,data:'12/04',camp:'431815663',s:122,r:136,cl:0,co:5},{n:303,data:'12/04',camp:'431830700',s:114,r:124,cl:0,co:4},{n:304,data:'12/04',camp:'431844737',s:109,r:121,cl:0,co:2},{n:305,data:'12/04',camp:'431861005',s:118,r:129,cl:0,co:2},{n:306,data:'12/04',camp:'431874745',s:135,r:151,cl:0,co:3},{n:307,data:'12/04',camp:'431884170',s:129,r:140,cl:1,co:3},{n:308,data:'12/04',camp:'431890741',s:145,r:161,cl:1,co:4},{n:309,data:'12/04',camp:'431897049',s:129,r:138,cl:0,co:7},{n:310,data:'12/04',camp:'431903345',s:135,r:144,cl:0,co:11},{n:311,data:'12/04',camp:'431909856',s:129,r:141,cl:0,co:6},{n:312,data:'12/04',camp:'431916243',s:128,r:141,cl:0,co:9},{n:313,data:'12/04',camp:'431932584',s:133,r:143,cl:0,co:10},{n:314,data:'12/04',camp:'431949614',s:175,r:186,cl:0,co:15},{n:315,data:'12/04',camp:'431959309',s:150,r:156,cl:0,co:14},{n:316,data:'12/04',camp:'431966520',s:166,r:177,cl:0,co:7},{n:317,data:'12/04',camp:'431974125',s:142,r:154,cl:1,co:10},{n:318,data:'12/04',camp:'431982161',s:147,r:157,cl:3,co:13},{n:319,data:'12/04',camp:'431990245',s:155,r:164,cl:1,co:15},{n:320,data:'12/04',camp:'431999227',s:154,r:160,cl:2,co:15},{n:321,data:'12/04',camp:'432008751',s:157,r:163,cl:3,co:14},{n:322,data:'12/04',camp:'432020828',s:160,r:171,cl:1,co:10},{n:323,data:'12/04',camp:'432037124',s:143,r:153,cl:0,co:9},{n:324,data:'12/04',camp:'432053421',s:149,r:159,cl:1,co:11},{n:325,data:'12/04',camp:'432069585',s:133,r:146,cl:2,co:10},{n:326,data:'12/04',camp:'432085755',s:143,r:155,cl:1,co:12},{n:327,data:'12/04',camp:'432096522',s:133,r:141,cl:1,co:11},{n:328,data:'12/04',camp:'432105671',s:143,r:153,cl:1,co:12},{n:329,data:'12/04',camp:'432114463',s:143,r:150,cl:1,co:14},{n:330,data:'12/04',camp:'432123991',s:157,r:163,cl:2,co:15},{n:331,data:'12/04',camp:'432133112',s:139,r:153,cl:0,co:13},{n:332,data:'12/04',camp:'432142453',s:132,r:139,cl:0,co:12},{n:333,data:'12/04',camp:'432150796',s:128,r:136,cl:1,co:17},{n:334,data:'12/04',camp:'432158616',s:137,r:151,cl:1,co:9},{n:335,data:'12/04',camp:'432166392',s:135,r:145,cl:2,co:13},{n:336,data:'12/04',camp:'432175037',s:153,r:165,cl:0,co:15},{n:337,data:'12/04',camp:'432182551',s:140,r:149,cl:0,co:15},
+  {n:338,data:'13/04',camp:'432190170',s:141,r:160,cl:0,co:12},{n:339,data:'13/04',camp:'432197364',s:144,r:157,cl:0,co:9},{n:340,data:'13/04',camp:'432206344',s:155,r:171,cl:1,co:9},{n:341,data:'13/04',camp:'432213937',s:125,r:131,cl:2,co:13},{n:342,data:'13/04',camp:'432230735',s:112,r:124,cl:1,co:6},{n:343,data:'13/04',camp:'432250355',s:120,r:131,cl:0,co:5},{n:344,data:'13/04',camp:'432268750',s:113,r:120,cl:0,co:2},{n:345,data:'13/04',camp:'432287320',s:113,r:124,cl:0,co:3},{n:346,data:'13/04',camp:'432303859',s:115,r:120,cl:0,co:3},{n:347,data:'13/04',camp:'432322910',s:115,r:127,cl:1,co:1},{n:348,data:'13/04',camp:'432334332',s:146,r:159,cl:1,co:3},{n:349,data:'13/04',camp:'432342635',s:132,r:141,cl:0,co:4},{n:350,data:'13/04',camp:'432350535',s:158,r:170,cl:1,co:11},{n:351,data:'13/04',camp:'432359148',s:120,r:135,cl:0,co:6},{n:352,data:'13/04',camp:'432367942',s:130,r:143,cl:2,co:5},{n:353,data:'13/04',camp:'432376205',s:140,r:148,cl:1,co:11},{n:354,data:'13/04',camp:'432385443',s:122,r:135,cl:0,co:8},{n:355,data:'13/04',camp:'432403606',s:143,r:149,cl:2,co:13},{n:356,data:'13/04',camp:'432421805',s:140,r:151,cl:1,co:7},{n:357,data:'13/04',camp:'432433247',s:133,r:141,cl:1,co:8},{n:358,data:'13/04',camp:'432444086',s:120,r:128,cl:3,co:9},{n:359,data:'13/04',camp:'432455784',s:129,r:137,cl:1,co:14},{n:360,data:'13/04',camp:'432469028',s:129,r:139,cl:2,co:7},{n:361,data:'13/04',camp:'432483637',s:130,r:141,cl:1,co:10},{n:362,data:'13/04',camp:'432498717',s:132,r:140,cl:0,co:13},{n:363,data:'13/04',camp:'432517843',s:129,r:139,cl:1,co:12},{n:364,data:'13/04',camp:'432540418',s:130,r:138,cl:1,co:5},{n:365,data:'13/04',camp:'432563129',s:108,r:114,cl:0,co:11},{n:366,data:'13/04',camp:'432583933',s:124,r:134,cl:3,co:6},{n:367,data:'13/04',camp:'432605279',s:127,r:137,cl:1,co:12},{n:368,data:'13/04',camp:'432621799',s:142,r:155,cl:1,co:13},{n:369,data:'13/04',camp:'432636512',s:126,r:134,cl:0,co:16},{n:370,data:'13/04',camp:'432651350',s:129,r:139,cl:3,co:10},{n:371,data:'13/04',camp:'432665262',s:131,r:139,cl:2,co:10},{n:372,data:'13/04',camp:'432680440',s:141,r:154,cl:1,co:12},{n:373,data:'13/04',camp:'432693482',s:131,r:141,cl:1,co:12},{n:374,data:'13/04',camp:'432706829',s:138,r:153,cl:3,co:15},{n:375,data:'13/04',camp:'432719500',s:124,r:137,cl:1,co:18},{n:376,data:'13/04',camp:'432730913',s:129,r:139,cl:0,co:10},{n:377,data:'13/04',camp:'432742806',s:125,r:140,cl:3,co:13},{n:378,data:'13/04',camp:'432755925',s:133,r:152,cl:2,co:12},{n:379,data:'13/04',camp:'432767089',s:125,r:137,cl:1,co:10},
+  {n:380,data:'14/04',camp:'432778623',s:132,r:143,cl:0,co:7},{n:381,data:'14/04',camp:'432788393',s:126,r:134,cl:3,co:7},{n:382,data:'14/04',camp:'432800118',s:123,r:130,cl:0,co:9},{n:383,data:'14/04',camp:'432810008',s:127,r:136,cl:5,co:13},{n:384,data:'14/04',camp:'432818710',s:129,r:137,cl:0,co:7},{n:385,data:'14/04',camp:'432828284',s:116,r:131,cl:1,co:3},{n:386,data:'14/04',camp:'432847261',s:158,r:174,cl:1,co:9},{n:387,data:'14/04',camp:'432865289',s:152,r:159,cl:1,co:4},{n:388,data:'14/04',camp:'432882256',s:153,r:169,cl:0,co:5},{n:389,data:'14/04',camp:'432897261',s:151,r:169,cl:0,co:4},{n:390,data:'14/04',camp:'432913006',s:157,r:174,cl:0,co:2},{n:391,data:'14/04',camp:'432927309',s:156,r:171,cl:0,co:3},{n:392,data:'14/04',camp:'432941650',s:147,r:162,cl:1,co:3},{n:393,data:'14/04',camp:'432949543',s:148,r:166,cl:1,co:7},{n:394,data:'14/04',camp:'432957213',s:146,r:156,cl:4,co:8},{n:395,data:'14/04',camp:'432964329',s:135,r:154,cl:0,co:12},{n:396,data:'14/04',camp:'432971625',s:129,r:146,cl:0,co:7},{n:397,data:'14/04',camp:'432978799',s:138,r:152,cl:0,co:13},{n:398,data:'14/04',camp:'432994192',s:144,r:154,cl:1,co:15},{n:399,data:'14/04',camp:'433011387',s:141,r:151,cl:2,co:10},{n:400,data:'14/04',camp:'433026390',s:133,r:146,cl:0,co:7},{n:401,data:'14/04',camp:'433035285',s:137,r:150,cl:1,co:7},{n:402,data:'14/04',camp:'433045453',s:128,r:145,cl:1,co:11},{n:403,data:'14/04',camp:'433056944',s:121,r:133,cl:2,co:9},{n:404,data:'14/04',camp:'433068888',s:131,r:143,cl:1,co:11},{n:405,data:'14/04',camp:'433083820',s:131,r:147,cl:0,co:10},{n:406,data:'14/04',camp:'433098156',s:116,r:127,cl:0,co:15},{n:407,data:'14/04',camp:'433115963',s:127,r:140,cl:0,co:12},{n:408,data:'14/04',camp:'433135487',s:143,r:157,cl:1,co:8},{n:409,data:'14/04',camp:'433156031',s:122,r:131,cl:0,co:10},{n:410,data:'14/04',camp:'433177138',s:140,r:151,cl:1,co:13},{n:411,data:'14/04',camp:'433196505',s:133,r:146,cl:0,co:18},{n:412,data:'14/04',camp:'433208828',s:130,r:142,cl:2,co:11},{n:413,data:'14/04',camp:'433220318',s:122,r:132,cl:1,co:10},{n:414,data:'14/04',camp:'433233864',s:128,r:141,cl:2,co:10},{n:415,data:'14/04',camp:'433246625',s:119,r:130,cl:2,co:10},{n:416,data:'14/04',camp:'433259299',s:136,r:144,cl:2,co:11},{n:417,data:'14/04',camp:'433272770',s:133,r:143,cl:3,co:19},{n:418,data:'14/04',camp:'433283390',s:116,r:128,cl:0,co:11},{n:419,data:'14/04',camp:'433293919',s:140,r:152,cl:1,co:16},{n:420,data:'14/04',camp:'433303520',s:115,r:128,cl:1,co:10},{n:421,data:'14/04',camp:'433312521',s:133,r:150,cl:1,co:10},{n:422,data:'14/04',camp:'433324087',s:125,r:135,cl:1,co:13},
+  {n:423,data:'15/04',camp:'428321812',s:1,r:7,cl:0,co:1},{n:424,data:'15/04',camp:'433335738',s:118,r:131,cl:1,co:12},{n:425,data:'15/04',camp:'433345095',s:114,r:129,cl:3,co:10},{n:426,data:'15/04',camp:'433354890',s:117,r:121,cl:0,co:15},{n:427,data:'15/04',camp:'433364678',s:100,r:114,cl:1,co:12},{n:428,data:'15/04',camp:'433373622',s:118,r:127,cl:0,co:7},{n:429,data:'15/04',camp:'433382385',s:112,r:132,cl:0,co:3},{n:430,data:'15/04',camp:'433399569',s:112,r:121,cl:0,co:3},{n:431,data:'15/04',camp:'433417299',s:107,r:117,cl:2,co:7},{n:432,data:'15/04',camp:'433465869',s:111,r:123,cl:0,co:1},{n:433,data:'15/04',camp:'433480314',s:114,r:128,cl:0,co:4},{n:434,data:'15/04',camp:'433491142',s:113,r:132,cl:0,co:3},{n:435,data:'15/04',camp:'433497476',s:129,r:147,cl:0,co:4},{n:436,data:'15/04',camp:'433503855',s:120,r:132,cl:0,co:4},{n:437,data:'15/04',camp:'433511107',s:131,r:138,cl:1,co:9},{n:438,data:'15/04',camp:'433518701',s:106,r:115,cl:1,co:10},{n:439,data:'15/04',camp:'433527395',s:107,r:121,cl:0,co:7},{n:440,data:'15/04',camp:'433544677',s:107,r:121,cl:0,co:10},{n:441,data:'15/04',camp:'433563290',s:114,r:135,cl:0,co:5},{n:442,data:'15/04',camp:'433579744',s:118,r:130,cl:0,co:10},{n:443,data:'15/04',camp:'433590503',s:120,r:138,cl:1,co:7},{n:444,data:'15/04',camp:'433603526',s:116,r:128,cl:2,co:10},{n:445,data:'15/04',camp:'433617674',s:113,r:124,cl:2,co:8},{n:446,data:'15/04',camp:'433630131',s:108,r:123,cl:1,co:9},{n:447,data:'15/04',camp:'433644457',s:121,r:135,cl:0,co:10},{n:448,data:'15/04',camp:'433657454',s:118,r:126,cl:3,co:8},{n:449,data:'15/04',camp:'433676092',s:107,r:123,cl:1,co:7},{n:450,data:'15/04',camp:'433696178',s:125,r:136,cl:1,co:9},{n:451,data:'15/04',camp:'433717289',s:100,r:115,cl:2,co:7},{n:452,data:'15/04',camp:'433737615',s:95,r:104,cl:5,co:8},{n:453,data:'15/04',camp:'433774088',s:106,r:120,cl:0,co:9},{n:454,data:'15/04',camp:'433789411',s:112,r:126,cl:0,co:9},{n:455,data:'15/04',camp:'433804861',s:107,r:118,cl:1,co:9},{n:456,data:'15/04',camp:'433817340',s:130,r:146,cl:0,co:5},{n:457,data:'15/04',camp:'433831050',s:102,r:117,cl:2,co:10},{n:458,data:'15/04',camp:'433846854',s:136,r:153,cl:0,co:11},{n:459,data:'15/04',camp:'433856515',s:120,r:133,cl:0,co:12},{n:460,data:'15/04',camp:'433866679',s:105,r:116,cl:0,co:9},{n:461,data:'15/04',camp:'433877605',s:105,r:124,cl:0,co:11},{n:462,data:'15/04',camp:'433886961',s:104,r:122,cl:0,co:10},{n:463,data:'15/04',camp:'433897771',s:108,r:121,cl:0,co:11},
+  {n:464,data:'16/04',camp:'433908378',s:111,r:127,cl:0,co:9},{n:465,data:'16/04',camp:'433918087',s:97,r:114,cl:1,co:8},{n:466,data:'16/04',camp:'433928797',s:104,r:124,cl:1,co:7},{n:467,data:'16/04',camp:'433937635',s:113,r:124,cl:2,co:6},{n:468,data:'16/04',camp:'433946424',s:112,r:132,cl:0,co:4},{n:469,data:'16/04',camp:'433955215',s:103,r:121,cl:0,co:4},{n:470,data:'16/04',camp:'433972796',s:95,r:107,cl:1,co:8},{n:471,data:'16/04',camp:'433988974',s:98,r:113,cl:0,co:3},{n:472,data:'16/04',camp:'434003820',s:98,r:108,cl:0,co:4},{n:473,data:'16/04',camp:'434019047',s:88,r:106,cl:0,co:3},{n:474,data:'16/04',camp:'434034289',s:105,r:123,cl:0,co:3},{n:475,data:'16/04',camp:'434046408',s:110,r:129,cl:1,co:1},{n:476,data:'16/04',camp:'434053405',s:102,r:117,cl:0,co:2},{n:477,data:'16/04',camp:'434060050',s:120,r:130,cl:0,co:3},{n:478,data:'16/04',camp:'434066888',s:104,r:119,cl:0,co:8},{n:479,data:'16/04',camp:'434073613',s:112,r:127,cl:1,co:7},{n:480,data:'16/04',camp:'434080857',s:100,r:116,cl:1,co:9},{n:481,data:'16/04',camp:'434088158',s:116,r:128,cl:0,co:13},{n:482,data:'16/04',camp:'434104774',s:106,r:120,cl:1,co:11},{n:483,data:'16/04',camp:'434122969',s:115,r:133,cl:1,co:8},{n:484,data:'16/04',camp:'434138751',s:99,r:112,cl:0,co:5},{n:485,data:'16/04',camp:'434149087',s:96,r:112,cl:0,co:7},{n:486,data:'16/04',camp:'434161422',s:94,r:105,cl:6,co:6},{n:487,data:'16/04',camp:'434172266',s:123,r:142,cl:0,co:8},{n:488,data:'16/04',camp:'434183320',s:100,r:115,cl:0,co:8},{n:489,data:'16/04',camp:'434195319',s:109,r:125,cl:1,co:7},{n:490,data:'16/04',camp:'434207587',s:95,r:116,cl:1,co:6},{n:491,data:'16/04',camp:'434221119',s:100,r:122,cl:0,co:8},{n:492,data:'16/04',camp:'434238422',s:110,r:126,cl:0,co:7},{n:493,data:'16/04',camp:'434257417',s:107,r:125,cl:0,co:7},{n:494,data:'16/04',camp:'434276005',s:89,r:105,cl:1,co:14},{n:495,data:'16/04',camp:'434296035',s:112,r:128,cl:1,co:7},{n:496,data:'16/04',camp:'434312172',s:111,r:125,cl:1,co:6},{n:497,data:'16/04',camp:'434324366',s:109,r:127,cl:1,co:5},{n:498,data:'16/04',camp:'434335215',s:112,r:129,cl:2,co:10},{n:499,data:'16/04',camp:'434347993',s:102,r:119,cl:1,co:6},{n:500,data:'16/04',camp:'434358341',s:119,r:134,cl:0,co:6},{n:501,data:'16/04',camp:'434370792',s:129,r:146,cl:1,co:7},{n:502,data:'16/04',camp:'434381335',s:109,r:130,cl:1,co:12},{n:503,data:'16/04',camp:'434392861',s:115,r:129,cl:0,co:5},{n:504,data:'16/04',camp:'434402426',s:31,r:28,cl:0,co:10},{n:505,data:'16/04',camp:'434412186',s:109,r:118,cl:0,co:9},{n:506,data:'16/04',camp:'434421656',s:113,r:127,cl:1,co:8},
+  {n:507,data:'17/04',camp:'434431496',s:107,r:124,cl:0,co:6},{n:508,data:'17/04',camp:'434440571',s:98,r:119,cl:1,co:6},{n:509,data:'17/04',camp:'434451367',s:105,r:121,cl:1,co:7},{n:510,data:'17/04',camp:'434459342',s:114,r:129,cl:0,co:10},{n:511,data:'17/04',camp:'434468099',s:112,r:125,cl:0,co:7},{n:512,data:'17/04',camp:'434476771',s:94,r:106,cl:1,co:7},{n:513,data:'17/04',camp:'434493787',s:85,r:100,cl:0,co:7},{n:514,data:'17/04',camp:'434510356',s:35,r:37,cl:0,co:2},{n:515,data:'17/04',camp:'434527236',s:81,r:94,cl:0,co:3},{n:516,data:'17/04',camp:'434541841',s:91,r:107,cl:0,co:3},{n:517,data:'17/04',camp:'434555923',s:93,r:109,cl:0,co:1},{n:518,data:'17/04',camp:'434563664',s:106,r:128,cl:1,co:7},{n:519,data:'17/04',camp:'434575715',s:106,r:124,cl:0,co:5},{n:520,data:'17/04',camp:'434582418',s:116,r:130,cl:0,co:13},{n:521,data:'17/04',camp:'434589105',s:107,r:125,cl:2,co:9},{n:522,data:'17/04',camp:'434595747',s:116,r:138,cl:0,co:9},{n:523,data:'17/04',camp:'434602571',s:102,r:121,cl:3,co:8},{n:524,data:'17/04',camp:'434609639',s:97,r:114,cl:1,co:10},{n:525,data:'17/04',camp:'434625735',s:96,r:106,cl:1,co:5},{n:526,data:'17/04',camp:'434642202',s:102,r:113,cl:1,co:10},{n:527,data:'17/04',camp:'434656960',s:97,r:111,cl:0,co:9},{n:528,data:'17/04',camp:'434667452',s:106,r:123,cl:0,co:7},{n:529,data:'17/04',camp:'434679060',s:104,r:118,cl:2,co:5},{n:530,data:'17/04',camp:'434689494',s:113,r:129,cl:0,co:7},{n:531,data:'17/04',camp:'434699788',s:110,r:126,cl:0,co:9},{n:532,data:'17/04',camp:'434710790',s:104,r:119,cl:0,co:7},{n:533,data:'17/04',camp:'434724851',s:107,r:119,cl:0,co:10},{n:534,data:'17/04',camp:'434742095',s:105,r:118,cl:1,co:7},{n:535,data:'17/04',camp:'434760351',s:104,r:119,cl:1,co:10},{n:536,data:'17/04',camp:'434778390',s:108,r:120,cl:0,co:7},{n:537,data:'17/04',camp:'434796848',s:84,r:92,cl:0,co:3}
+];
+
+const dayColors={'06/04':'#1a6b47','07/04':'#1a3f7a','08/04':'#6b1a6b','09/04':'#7a4a00','10/04':'#7a1a1a','11/04':'#1a5a6b','12/04':'#3a6b1a','13/04':'#6b3a1a','14/04':'#1a4a6b','15/04':'#4a1a6b','16/04':'#6b1a3a','17/04':'#1a6b6b'};
+
+let brmSort='n', brmDir=1;
+function renderBRM(){
+  const sorted=[...BRM_PUSH].sort((a,b)=>{
+    const av=a[brmSort],bv=b[brmSort];
+    return typeof av==='number'?(av-bv)*brmDir:(String(av).localeCompare(String(bv))*brmDir);
+  });
+  const tbody=document.getElementById('tbody_brm');
+  tbody.innerHTML='';
+  sorted.forEach(d=>{
+    const ctr=d.s>0?(d.cl/d.s*100).toFixed(2):'0.00';
+    const cr=d.r>0?(d.co/d.r*100).toFixed(1):'0.0';
+    const rec=(d.cl*0.06).toFixed(2);
+    const ctrV=parseFloat(ctr);
+    const crV=parseFloat(cr);
+    let sinal='';
+    if(d.cl>=5) sinal='<span class="pill pg">destaque</span>';
+    else if(crV>=25&&d.cl===0) sinal='<span class="pill pr">alto close · 0 click</span>';
+    else if(crV>=20) sinal='<span class="pill pa">close alto</span>';
+    const c=dayColors[d.data]||'#5a5850';
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="num" style="color:var(--tx3)">${d.n}</td><td><span class="dchip" style="border-color:${c};color:${c}">${d.data}</span></td><td style="font-family:var(--fm);font-size:10px;color:var(--tx3)">${d.camp}</td><td class="num">${d.s}</td><td class="num">${d.r}</td><td class="num ${d.cl>=5?'hi':d.cl>0?'am':''}">${d.cl}</td><td class="num ${ctrV>=3?'hi':ctrV>=1?'am':''}">${ctr}%</td><td class="num">${d.co}</td><td class="num ${crV>=20?'lo':''}">${cr}%</td><td class="num ${d.cl>0?'hi':''}">US$ ${rec}</td><td>${sinal}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+renderBRM();
+document.querySelectorAll('#tbl_brm thead th[data-col]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const col=th.dataset.col;
+    if(col===brmSort) brmDir*=-1; else{brmSort=col;brmDir=-1;}
+    document.querySelectorAll('#tbl_brm thead th').forEach(t=>t.classList.remove('sorted'));
+    th.classList.add('sorted');
+    renderBRM();
+  });
+});
+
+
+
+// ── TABELA DIAS ──────────────────────────────────────────
+const tbody_dias = document.getElementById('tbody_dias');
+BRM.forEach((d,i)=>{
+  const prevS = i===0 ? 693 : BRM[i-1].s;
+  const unsubs = Math.max(0, prevS - d.s);
+  const churnPct = (unsubs/prevS*100).toFixed(1);
+  const ctr = (d.cl/d.s*100).toFixed(2);
+  const cr = (d.co/d.r*100).toFixed(1);
+  const quedaCl = (d.cl/81*100).toFixed(1);
+  const rec = (d.cl*0.06).toFixed(2);
+  const churnClass = parseFloat(churnPct)>=15?'lo':parseFloat(churnPct)>=8?'am':'hi';
+  const quedaClass = parseFloat(quedaCl)>=100?'hi':parseFloat(quedaCl)>=60?'am':'lo';
+  const prevCl = i===0 ? null : BRM[i-1].cl;
+  const clChurnPct = prevCl !== null ? +((d.cl - prevCl)/prevCl*100).toFixed(1) : null;
+  const clChurnClass = clChurnPct === null ? '' : clChurnPct > 0 ? 'hi' : clChurnPct < -30 ? 'lo' : 'am';
+  const clChurnStr = clChurnPct === null ? '—' : (clChurnPct>0?'+':'')+clChurnPct+'%';
+  tbody_dias.innerHTML += `<tr>
+    <td><span class="dchip">${d.d}</span></td>
+    <td class="num">${d.s.toLocaleString('pt-BR')}</td>
+    <td class="num">${d.r.toLocaleString('pt-BR')}</td>
+    <td class="num ${d.cl>=100?'hi':d.cl>=50?'am':''}">${d.cl}</td>
+    <td class="num">${ctr}%</td>
+    <td class="num">${d.co.toLocaleString('pt-BR')}</td>
+    <td class="num">${cr}%</td>
+    <td class="num ${churnClass}">−${unsubs}</td>
+    <td class="num ${churnClass}">${churnPct}%</td>
+    <td class="num ${quedaClass}">${quedaCl}%</td>
+    <td class="num ${clChurnClass}">${clChurnStr}</td>
+    <td class="num hi">US$ ${rec}</td>
+  </tr>`;
+});
+
+// ── TABELA WELCOMEDRIP ───────────────────────────────────
+const wdRaw = WD_LABELS.map((l,i)=>({
+  n: i+1, label:l,
+  subs: WD_SUBS[i], clicks: WD_CLICKS[i],
+  closes: WD_CLOSES[i], ctr: WD_CTR[i],
+  received: Math.round(WD_SUBS[i]*1.07),
+  cr: +(WD_CLOSES[i]/Math.round(WD_SUBS[i]*1.07)*100).toFixed(1),
+  receita: +(WD_CLICKS[i]*0.06).toFixed(2)
+}));
+
+let wdSort = 'n', wdDir = 1;
+
+function renderWD() {
+  const sorted = [...wdRaw].sort((a,b)=>{
+    const av=a[wdSort], bv=b[wdSort];
+    return typeof av==='number'?(av-bv)*wdDir:(String(av).localeCompare(String(bv))*wdDir);
+  });
+  const tbody = document.getElementById('tbody_wd');
+  tbody.innerHTML = '';
+  sorted.forEach(d=>{
+    let sinal = '';
+    if(d.ctr>=5) sinal=`<span class="pill pg">top CTR</span>`;
+    else if(d.ctr<=0.5) sinal=`<span class="pill pr">baixo CTR</span>`;
+    else if(d.cr>=15) sinal=`<span class="pill pa">close alto</span>`;
+    tbody.innerHTML += `<tr>
+      <td style="color:var(--tx3);font-family:var(--fm)">${d.label}</td>
+      <td class="num">${d.subs.toLocaleString('pt-BR')}</td>
+      <td class="num">${d.received.toLocaleString('pt-BR')}</td>
+      <td class="num ${d.clicks>=50?'hi':d.clicks>=15?'am':''}">${d.clicks}</td>
+      <td class="num ${d.ctr>=5?'hi':d.ctr<=0.5?'lo':''}">${d.ctr.toFixed(2)}%</td>
+      <td class="num">${d.closes}</td>
+      <td class="num ${d.cr>=15?'lo':''}">${d.cr}%</td>
+      <td class="num ${d.clicks>0?'hi':''}">US$ ${d.receita.toFixed(2)}</td>
+      <td>${sinal}</td>
+    </tr>`;
+  });
+}
+renderWD();
+
+document.querySelectorAll('#tbl_wd thead th[data-col]').forEach(th=>{
+  th.addEventListener('click',()=>{
+    const col = th.dataset.col;
+    if(col===wdSort) wdDir*=-1; else { wdSort=col; wdDir=-1; }
+    document.querySelectorAll('#tbl_wd thead th').forEach(t=>t.classList.remove('sorted'));
+    th.classList.add('sorted');
+    renderWD();
+  });
+});
+</script>
+</body>
+</html>
